@@ -1,0 +1,72 @@
+# Neo branding
+
+The logos of NeoDesk and NeoPBX, the scripts that build them, and the rules for using them.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="neodesk/svg/logo-on-dark.svg">
+  <img src="neodesk/svg/logo-on-light.svg" alt="NeoDesk" height="56">
+</picture>
+&nbsp;&nbsp;&nbsp;&nbsp;
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="neopbx/svg/logo-on-dark.svg">
+  <img src="neopbx/svg/logo-on-light.svg" alt="NeoPBX" height="56">
+</picture>
+
+- [neodesk/](neodesk/): the NeoDesk logo, app icon and "Powered by NeoDesk" badge.
+- [neopbx/](neopbx/): the NeoPBX logo and app icon.
+- [fonts/](fonts/): Funnel Display, the wordmarks' font.
+- [tools/](tools/): the scripts that turn the SVGs into PNG, ICO and ICNS files.
+
+Each product folder has the finished files in `svg/` and `png/`, a `make_logo.py` that draws them,
+and a README with the logo's geometry.
+
+## What the logos share
+
+A blue rounded square and a lime circle that overlap, with the overlap in teal, next to the
+product's name in lowercase.
+
+```
+            square    circle    overlap   wordmark   background
+on dark     #58a6ff   #a3e635   #3fd0c4   #e4e7e7    #141616
+on light    #1f6feb   #4d8f06   #0f9e96   #1b1e1f    #ffffff
+```
+
+- The marks are drawn on a 64 unit grid and cropped to `viewBox="10 10 44 44"`.
+- The square's corner radius is 31.25 % of its side.
+- Wordmark: Funnel Display, weight 700, letter-spacing -0.03 em, converted to outlines.
+- Lockup: the mark's box is 1.45 times the font size, the gap to the wordmark is 0.3 em, and the
+  mark is centred on half the cap height.
+- App icon and favicon: the mark on dark, scaled to 0.66 and centred on a 64 by 64 tile with
+  corner radius 14 and fill #141616.
+
+## Using the logos
+
+- Use the files as they are. Don't redraw, recolour, stretch or rotate a logo.
+- No gradient, glow, shadow, outline or animation on it, and no pill or card behind it.
+- Take the version for the background it sits on: `on-dark` or `on-light`.
+- Keep clear space of at least the circle's radius around the full logo.
+- Below 24 px use the mark or the favicon, not the full logo.
+
+The full NeoDesk brand guide, with colours, fonts, interface elements, graphics and voice, is at
+[neode.sk/brand](https://neode.sk/brand/).
+
+## Building the files
+
+The SVGs come from `make_logo.py` in each product folder. The PNG, ICO and ICNS files are
+rendered from the SVGs.
+
+```sh
+python3 -m venv .venv && .venv/bin/pip install -r tools/requirements.txt
+(cd tools && npm install && npx playwright install chromium)
+
+.venv/bin/python -I neopbx/make_logo.py
+node tools/make_png.mjs neopbx
+.venv/bin/python -I tools/make_icons.py neopbx
+```
+
+Use `neodesk` in place of `neopbx` for the NeoDesk files.
+
+## Font
+
+Funnel Display is by the Funnel Project Authors and comes under the SIL Open Font License, see
+[fonts/OFL.txt](fonts/OFL.txt).
