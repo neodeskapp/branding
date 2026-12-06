@@ -131,6 +131,19 @@ for mode, p in COLORS.items():
           f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}" role="img" aria-label="NeoDesk">'
           f'<title>NeoDesk</title>{mark_shapes(p, "ndl", mt)}<path fill="{p["text"]}" d="{d}"/></svg>')
 
+# One colour: square and circle in the ink colour, their overlap left open so that the
+# background shows through it. One path, filled by the even-odd rule.
+MONO = ("M20 22H32A10 10 0 0 1 42 32V44A10 10 0 0 1 32 54H20A10 10 0 0 1 10 44V32A10 10 0 0 1 20 22Z"
+        "M54 26A16 16 0 0 1 22 26A16 16 0 0 1 54 26Z")
+for mode, p in COLORS.items():
+    shape = f'<path fill="{p["text"]}" fill-rule="evenodd" d="{MONO}"/>'
+    write(f"mark-mono-on-{mode}.svg",
+          f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 10 44 44" role="img" aria-label="NeoDesk">'
+          f'<title>NeoDesk</title>{shape}</svg>')
+    write(f"logo-mono-on-{mode}.svg",
+          f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}" role="img" aria-label="NeoDesk">'
+          f'<title>NeoDesk</title><g transform="{mt}">{shape}</g><path fill="{p["text"]}" d="{d}"/></svg>')
+
 # App icon (tile in the console's dark background) and favicon (same drawing, 32 px viewBox).
 TILE = "#141616"
 inner = mark_shapes(COLORS["dark"], "ndi", "translate(32 32) scale(.66) translate(-32 -32)")

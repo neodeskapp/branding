@@ -20,6 +20,13 @@ rect    same as above, clipped to the circle       overlap colour
 
 In one colour, draw square and circle in the ink colour and the overlap in the background colour.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="svg/logo-mono-on-dark.svg">
+  <img src="svg/logo-mono-on-light.svg" alt="NeoDesk in one colour" height="48">
+</picture>
+
+In the one-colour files the overlap is a hole, so the logo also sits on a coloured ground.
+
 The colours, the wordmark's font, the lockup and the rules for using the logo are in the
 [README at the top](../README.md).
 
@@ -30,6 +37,8 @@ In `svg/`, with PNG versions in `png/`:
 - `logo-on-dark.svg`, `logo-on-light.svg`: the full logo. PNGs 64, 128 and 256 px high, and on a
   914 by 542 canvas with room around it.
 - `mark-on-dark.svg`, `mark-on-light.svg`: the mark alone. PNGs at 64, 128, 256 and 512 px.
+- `logo-mono-on-dark.svg`, `logo-mono-on-light.svg`, `mark-mono-on-dark.svg`,
+  `mark-mono-on-light.svg`: the one-colour versions, in the same sizes as the logo and the mark.
 - `app-icon.svg`, `favicon.svg`: the mark on the dark tile. PNGs from 16 to 1024 px, and
   `favicon.ico`, `app-icon.ico` and `app-icon.icns`.
 - `powered-by-on-dark.svg`, `powered-by-on-light.svg`: the "Powered by NeoDesk" badge. PNGs 48,
