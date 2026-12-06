@@ -1,5 +1,5 @@
 // Renders a product's SVGs to PNG at fixed sizes, into its png/ folder.
-//   node tools/make_png.mjs <neodesk|neopbx|neostack-id> [out dir]
+//   node tools/make_png.mjs <neodesk|neopbx|neostack|neostack-id> [out dir]
 // Needs Playwright with Chromium: `npm install` in tools/, then `npx playwright install chromium`.
 // PLAYWRIGHT=<path to a playwright package> uses an installed one instead.
 // Run the product's make_logo.py first when the SVGs change, and make_icons.py afterwards.
@@ -14,7 +14,7 @@ const product = process.argv[2];
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const svgDir = path.join(root, product || '', 'svg');
 if (!product || !fs.existsSync(path.join(svgDir, 'logo-on-dark.svg'))) {
-	console.error('usage: node tools/make_png.mjs <neodesk|neopbx|neostack-id> [out dir]');
+	console.error('usage: node tools/make_png.mjs <neodesk|neopbx|neostack|neostack-id> [out dir]');
 	process.exit(2);
 }
 const out = process.argv[3] || path.join(root, product, 'png');
