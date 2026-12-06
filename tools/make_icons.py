@@ -1,6 +1,6 @@
 """Packs a product's app icon PNGs into favicon.ico, app-icon.ico and app-icon.icns in its png/ folder.
 
-    python -I tools/make_icons.py <neodesk|neopbx|neostack-id> [png dir]
+    python -I tools/make_icons.py <neodesk|neopbx|neostack|neostack-id> [png dir]
 
 Run tools/make_png.mjs first. Each size comes from its own rendering, not from scaling the largest
 one down. Needs Pillow.
@@ -11,7 +11,7 @@ import sys
 from PIL import Image
 
 if len(sys.argv) < 2:
-    raise SystemExit("usage: python -I tools/make_icons.py <neodesk|neopbx|neostack-id> [png dir]")
+    raise SystemExit("usage: python -I tools/make_icons.py <neodesk|neopbx|neostack|neostack-id> [png dir]")
 root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 here = sys.argv[2] if len(sys.argv) > 2 else os.path.join(root, sys.argv[1], "png")
 
