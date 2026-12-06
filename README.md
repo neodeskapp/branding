@@ -1,6 +1,7 @@
 # Neo branding
 
-The logos of NeoDesk and NeoPBX, the scripts that build them, and the rules for using them.
+The logos of NeoDesk, NeoPBX and NeoStack ID, the scripts that build them, and the rules for
+using them.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="neodesk/svg/logo-on-dark.svg">
@@ -11,9 +12,15 @@ The logos of NeoDesk and NeoPBX, the scripts that build them, and the rules for 
   <source media="(prefers-color-scheme: dark)" srcset="neopbx/svg/logo-on-dark.svg">
   <img src="neopbx/svg/logo-on-light.svg" alt="NeoPBX" height="56">
 </picture>
+&nbsp;&nbsp;&nbsp;&nbsp;
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="neostack-id/svg/logo-on-dark.svg">
+  <img src="neostack-id/svg/logo-on-light.svg" alt="NeoStack ID" height="56">
+</picture>
 
 - [neodesk/](neodesk/): the NeoDesk logo, app icon and "Powered by NeoDesk" badge.
 - [neopbx/](neopbx/): the NeoPBX logo and app icon.
+- [neostack-id/](neostack-id/): the NeoStack ID logo and app icon.
 - [fonts/](fonts/): Funnel Display, the wordmarks' font.
 - [tools/](tools/): the scripts that turn the SVGs into PNG, ICO and ICNS files.
 
@@ -22,8 +29,9 @@ and a README with the logo's geometry.
 
 ## What the logos share
 
-A blue rounded square and a lime circle that overlap, with the overlap in teal, next to the
-product's name in lowercase.
+A blue shape and a lime shape that overlap, with the overlap in teal, next to the product's name
+in lowercase. For NeoDesk and NeoPBX the shapes are a rounded square and a circle, for NeoStack ID
+a padlock's body and its shackle.
 
 ```
             square    circle    overlap   wordmark   background
@@ -32,7 +40,7 @@ on light    #1f6feb   #4d8f06   #0f9e96   #1b1e1f    #ffffff
 ```
 
 - The marks are drawn on a 64 unit grid and cropped to `viewBox="10 10 44 44"`.
-- The square's corner radius is 31.25 % of its side.
+- A rounded square's corner radius is 31.25 % of its side.
 - Wordmark: Funnel Display, weight 700, letter-spacing -0.03 em, converted to outlines.
 - Lockup: the mark's box is 1.45 times the font size, the gap to the wordmark is 0.3 em, and the
   mark is centred on half the cap height.
@@ -44,7 +52,8 @@ on light    #1f6feb   #4d8f06   #0f9e96   #1b1e1f    #ffffff
 - Use the files as they are. Don't redraw, recolour, stretch or rotate a logo.
 - No gradient, glow, shadow, outline or animation on it, and no pill or card behind it.
 - Take the version for the background it sits on: `on-dark` or `on-light`.
-- Keep clear space of at least the circle's radius around the full logo.
+- Keep clear space of at least the circle's radius around the full logo (for NeoStack ID, half the
+  shackle's width).
 - Below 24 px use the mark or the favicon, not the full logo.
 
 The full NeoDesk brand guide, with colours, fonts, interface elements, graphics and voice, is at
@@ -64,7 +73,7 @@ node tools/make_png.mjs neopbx
 .venv/bin/python -I tools/make_icons.py neopbx
 ```
 
-Use `neodesk` in place of `neopbx` for the NeoDesk files.
+Use `neodesk` or `neostack-id` in place of `neopbx` for the other two.
 
 ## Font
 
