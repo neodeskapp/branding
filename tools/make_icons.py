@@ -33,3 +33,9 @@ ico("app-icon.ico", [16, 24, 32, 48, 64, 128, 256])
 icns_sizes = [16, 32, 64, 128, 256, 512, 1024]
 icon(1024).save(os.path.join(here, "app-icon.icns"), format="ICNS", append_images=[icon(n) for n in icns_sizes[:-1]])
 print("app-icon.icns", Image.open(os.path.join(here, "app-icon.icns")).info["sizes"])
+
+# iOS takes an app icon only without an alpha channel
+square = os.path.join(here, "app-icon-square-1024.png")
+if os.path.exists(square):
+    Image.open(square).convert("RGB").save(square, format="PNG", optimize=True)
+    print("app-icon-square-1024.png", Image.open(square).mode)

@@ -52,6 +52,8 @@ on light    #1f6feb   #4d8f06   #0f9e96   #1b1e1f    #ffffff
   mark is centred on half the cap height.
 - App icon and favicon: the mark on dark, scaled to 0.66 and centred on a 64 by 64 tile with
   corner radius 14 and fill #141616.
+- A phone app's icon: the same mark at the same size on a disc (Android) or on a tile without
+  rounded corners (iOS). On Android it is an adaptive icon, so the launcher gives it its shape.
 
 ## Using the logos
 
