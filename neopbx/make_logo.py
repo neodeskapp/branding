@@ -25,6 +25,7 @@ from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
+import shapely
 from shapely.affinity import rotate, scale, translate
 from shapely.geometry import Point, Polygon, box
 from shapely.geometry.polygon import orient
@@ -368,17 +369,24 @@ if __name__ == "__main__":
     write("app-icon.svg", head.format("0 0 64 64") + tile)
     write("favicon.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">' + tile)
 
-    # The phone app's icon: the same mark at 0.66 on a disc (Android) and on a tile without
-    # rounded corners (iOS, which rounds them itself).
-    inner = f'<g transform="translate(32 32) scale(.66) translate(-32 -32)">{mark(COLORS["dark"])}</g></svg>'
+    # The phone app's icon: the mark on a disc (Android) and on a tile without rounded corners
+    # (iOS, which rounds them itself). A launcher shows it small, so the mark is larger than on
+    # the tile: 0.86, and the middle of the smallest circle around the mark sits in the middle
+    # of the disc, which leaves the same room on every side.
+    PHONE = 0.86
+    around = shapely.minimum_bounding_circle(SQUARE.union(CIRCLE))
+    ax, ay = round(around.centroid.x, 2), round(around.centroid.y, 2)
+    inner = f'<g transform="translate(32 32) scale({PHONE:g}) translate({-ax:g} {-ay:g})">{mark(COLORS["dark"])}</g></svg>'
     write("app-icon-round.svg", head.format("0 0 64 64") + f'<circle cx="32" cy="32" r="32" fill="{TILE}"/>' + inner)
     write("app-icon-square.svg", head.format("0 0 64 64") + f'<rect width="64" height="64" fill="{TILE}"/>' + inner)
 
     # Android's adaptive icon: a 108 dp canvas of which the launcher shows the middle 72 dp
     # under its own mask, a circle on most phones. The 64 grid fills those 72 dp, so the mark
-    # sits where it sits on the tile: scale 72 / 64 * 0.66, centred on 54.
-    k = 72 / 64 * 0.66
-    t = 54 - k * 32
+    # sits where it sits on the disc: scale 72 / 64 * 0.86, its middle on 54. The mark stays
+    # inside the 66 dp circle that every launcher shows.
+    k = round(72 / 64 * PHONE, 4)
+    tx, ty = round(54 - k * ax, 3), round(54 - k * ay, 3)
+    assert shapely.minimum_bounding_radius(SQUARE.union(CIRCLE)) * k < 33
 
     def vector(paths):
         rows = "".join(f'\n        <path android:fillColor="{fill}"{even} android:pathData="{d}" />'
@@ -388,7 +396,7 @@ if __name__ == "__main__":
                 '<vector xmlns:android="http://schemas.android.com/apk/res/android"\n'
                 '    android:width="108dp" android:height="108dp"\n'
                 '    android:viewportWidth="108" android:viewportHeight="108">\n'
-                f'    <group android:scaleX="{k:g}" android:scaleY="{k:g}" android:translateX="{t:g}" android:translateY="{t:g}">'
+                f'    <group android:scaleX="{k:g}" android:scaleY="{k:g}" android:translateX="{tx:g}" android:translateY="{ty:g}">'
                 f'{rows}\n    </group>\n</vector>')
 
     android_dir = os.path.join(out_dir, "..", "android")
