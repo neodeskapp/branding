@@ -29,6 +29,11 @@ const logoRatio = ratio('logo-on-dark.svg');
 // transparent. The drawing is centred on the canvas, which defaults to the drawing's own size.
 const JOBS = [];
 for (const n of [16, 24, 32, 48, 64, 128, 180, 192, 256, 512, 1024]) JOBS.push(['app-icon.svg', `app-icon-${n}.png`, n, n]);
+// A phone app's icon, where a product has one: the disc at Android's five launcher sizes and
+// for a store listing, and the tile without rounded corners for iOS (make_icons.py takes the
+// alpha channel out of that one)
+if (has('app-icon-round.svg')) for (const n of [48, 72, 96, 144, 192, 512]) JOBS.push(['app-icon-round.svg', `app-icon-round-${n}.png`, n, n]);
+if (has('app-icon-square.svg')) JOBS.push(['app-icon-square.svg', 'app-icon-square-1024.png', 1024, 1024]);
 for (const mode of ['dark', 'light']) {
 	// The one-colour versions, where a product has them
 	for (const kind of ['', '-mono']) {

@@ -53,6 +53,14 @@ In `svg/`, with PNG versions in `png/`:
   `mark-mono-on-light.svg`: the one-colour versions, in the same sizes.
 - `app-icon.svg`, `favicon.svg`: the mark on the dark tile. PNGs from 16 to 1024 px, and
   `favicon.ico`, `app-icon.ico` and `app-icon.icns`.
+- `app-icon-round.svg`: the mark on a dark disc, the phone app's icon on Android. PNGs at 48, 72,
+  96, 144, 192 and 512 px.
+- `app-icon-square.svg`: the mark on a dark tile without rounded corners, for iOS, which rounds
+  the corners itself. One PNG, 1024 px, without an alpha channel.
+- `android/`: the layers of Android's adaptive icon as vector drawables (`ic_launcher_foreground.xml`,
+  `ic_launcher_monochrome.xml` for themed icons, `ic_launcher_background.xml` with the tile's
+  colour, and `ic_launcher.xml` that puts them together). The launcher cuts the icon to its own
+  shape, a circle on most phones.
 
 ## Building
 

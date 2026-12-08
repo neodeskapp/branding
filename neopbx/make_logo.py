@@ -2,9 +2,10 @@
 
     python -I neopbx/make_logo.py [FunnelDisplay.ttf] [out dir]
 
-Writes logo-on-*.svg, mark-on-*.svg, logo-mono-on-*.svg, mark-mono-on-*.svg, app-icon.svg and
-favicon.svg. Needs fontTools and shapely. Run tools/make_png.mjs and tools/make_icons.py afterwards
-for the PNG, ICO and ICNS files.
+Writes logo-on-*.svg, mark-on-*.svg, logo-mono-on-*.svg, mark-mono-on-*.svg, app-icon.svg,
+app-icon-round.svg, app-icon-square.svg and favicon.svg, and next to svg/ the folder android/ with
+the layers of the phone app's adaptive icon. Needs fontTools and shapely. Run tools/make_png.mjs
+and tools/make_icons.py afterwards for the PNG, ICO and ICNS files.
 
 The mark, on NeoDesk's 64 grid inside x, y 10..54:
 - the lime circle (radius 19) touches the box's top and right sides;
@@ -366,6 +367,50 @@ if __name__ == "__main__":
             f'<g transform="translate(32 32) scale(.66) translate(-32 -32)">{mark(COLORS["dark"])}</g></svg>')
     write("app-icon.svg", head.format("0 0 64 64") + tile)
     write("favicon.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">' + tile)
+
+    # The phone app's icon: the same mark at 0.66 on a disc (Android) and on a tile without
+    # rounded corners (iOS, which rounds them itself).
+    inner = f'<g transform="translate(32 32) scale(.66) translate(-32 -32)">{mark(COLORS["dark"])}</g></svg>'
+    write("app-icon-round.svg", head.format("0 0 64 64") + f'<circle cx="32" cy="32" r="32" fill="{TILE}"/>' + inner)
+    write("app-icon-square.svg", head.format("0 0 64 64") + f'<rect width="64" height="64" fill="{TILE}"/>' + inner)
+
+    # Android's adaptive icon: a 108 dp canvas of which the launcher shows the middle 72 dp
+    # under its own mask, a circle on most phones. The 64 grid fills those 72 dp, so the mark
+    # sits where it sits on the tile: scale 72 / 64 * 0.66, centred on 54.
+    k = 72 / 64 * 0.66
+    t = 54 - k * 32
+
+    def vector(paths):
+        rows = "".join(f'\n        <path android:fillColor="{fill}"{even} android:pathData="{d}" />'
+                       for fill, even, d in paths)
+        return ('<?xml version="1.0" encoding="utf-8"?>\n'
+                '<!-- From neodeskapp/branding, neopbx/make_logo.py. Do not edit by hand. -->\n'
+                '<vector xmlns:android="http://schemas.android.com/apk/res/android"\n'
+                '    android:width="108dp" android:height="108dp"\n'
+                '    android:viewportWidth="108" android:viewportHeight="108">\n'
+                f'    <group android:scaleX="{k:g}" android:scaleY="{k:g}" android:translateX="{t:g}" android:translateY="{t:g}">'
+                f'{rows}\n    </group>\n</vector>')
+
+    android_dir = os.path.join(out_dir, "..", "android")
+    os.makedirs(android_dir, exist_ok=True)
+    c = COLORS["dark"]
+    even = ' android:fillType="evenOdd"'
+    android = {
+        "ic_launcher_foreground.xml": vector([(c["a"], "", D_SQUARE), (c["b"], even, D_CIRCLE), (c["m"], "", D_BOTH)]),
+        # The launcher colours this layer itself (themed icons); only its shape counts.
+        "ic_launcher_monochrome.xml": vector([("#ffffff", even, D_MONO)]),
+        "ic_launcher_background.xml": ('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n'
+                                       f'    <color name="ic_launcher_background">{TILE}</color>\n</resources>'),
+        "ic_launcher.xml": ('<?xml version="1.0" encoding="utf-8"?>\n'
+                            '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n'
+                            '    <background android:drawable="@color/ic_launcher_background" />\n'
+                            '    <foreground android:drawable="@drawable/ic_launcher_foreground" />\n'
+                            '    <monochrome android:drawable="@drawable/ic_launcher_monochrome" />\n'
+                            '</adaptive-icon>'),
+    }
+    for name, text in android.items():
+        with open(os.path.join(android_dir, name), "w", encoding="utf-8", newline="\n") as f:
+            f.write(text + "\n")
 
     print(f"square side {SIDE} (corner inside the handle from {s0:.2f} to {s1:.2f}), circle {CX:g} {CY:g} r {R_CIRCLE:g}")
     print("logo viewBox", vb)
