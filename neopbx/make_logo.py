@@ -4,7 +4,7 @@
 
 Writes logo-on-*.svg, mark-on-*.svg, logo-mono-on-*.svg, mark-mono-on-*.svg, app-icon.svg,
 app-icon-round.svg, app-icon-square.svg and favicon.svg, and next to svg/ the folder android/ with
-the layers of the phone app's adaptive icon. Needs fontTools and shapely. Run tools/make_png.mjs
+the layers of the phone app's adaptive icon and the small icon of its notifications. Needs fontTools and shapely. Run tools/make_png.mjs
 and tools/make_icons.py afterwards for the PNG, ICO and ICNS files.
 
 The mark, on NeoDesk's 64 grid inside x, y 10..54:
@@ -416,6 +416,23 @@ if __name__ == "__main__":
                             '    <monochrome android:drawable="@drawable/ic_launcher_monochrome" />\n'
                             '</adaptive-icon>'),
     }
+
+    # The small icon of the app's notifications: Android draws it from its alpha only, in one
+    # colour. The one-colour mark fills the 24 dp canvas inside a 1 dp margin, its middle on 12.
+    mono_shape = SQUARE.difference(CIRCLE.buffer(GAP, Q)).union(CIRCLE.difference(RECV))
+    mx0, my0, mx1, my1 = mono_shape.bounds
+    ks = round(22 / max(mx1 - mx0, my1 - my0), 4)
+    sx, sy = round(12 - ks * (mx0 + mx1) / 2, 3), round(12 - ks * (my0 + my1) / 2, 3)
+    android["ic_stat_neopbx.xml"] = (
+        '<?xml version="1.0" encoding="utf-8"?>\n'
+        '<!-- From neodeskapp/branding, neopbx/make_logo.py. Do not edit by hand. -->\n'
+        '<vector xmlns:android="http://schemas.android.com/apk/res/android"\n'
+        '    android:width="24dp" android:height="24dp"\n'
+        '    android:viewportWidth="24" android:viewportHeight="24">\n'
+        f'    <group android:scaleX="{ks:g}" android:scaleY="{ks:g}" android:translateX="{sx:g}" android:translateY="{sy:g}">\n'
+        f'        <path android:fillColor="#ffffff"{even} android:pathData="{D_MONO}" />\n'
+        '    </group>\n</vector>')
+
     for name, text in android.items():
         with open(os.path.join(android_dir, name), "w", encoding="utf-8", newline="\n") as f:
             f.write(text + "\n")

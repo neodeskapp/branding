@@ -60,7 +60,9 @@ In `svg/`, with PNG versions in `png/`:
 - `android/`: the layers of Android's adaptive icon as vector drawables (`ic_launcher_foreground.xml`,
   `ic_launcher_monochrome.xml` for themed icons, `ic_launcher_background.xml` with the tile's
   colour, and `ic_launcher.xml` that puts them together). The launcher cuts the icon to its own
-  shape, a circle on most phones.
+  shape, a circle on most phones. `ic_stat_neopbx.xml` is the small icon of the app's
+  notifications: the one-colour mark filling 24 dp inside a 1 dp margin, which Android draws in
+  one colour from its alpha.
 
 ## Building
 
