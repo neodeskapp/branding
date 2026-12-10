@@ -34,6 +34,10 @@ for (const n of [16, 24, 32, 48, 64, 128, 180, 192, 256, 512, 1024]) JOBS.push([
 // alpha channel out of that one)
 if (has('app-icon-round.svg')) for (const n of [48, 72, 96, 144, 192, 512]) JOBS.push(['app-icon-round.svg', `app-icon-round-${n}.png`, n, n]);
 if (has('app-icon-square.svg')) JOBS.push(['app-icon-square.svg', 'app-icon-square-1024.png', 1024, 1024]);
+// A desktop app's icon, where a product has one: the mark alone on a transparent ground, for the
+// window, the taskbar, the Dock and Linux's hicolor theme (make_icons.py packs the .ico and .icns)
+const DESKTOP_ICON = { neopbx: 'mark-on-dark.svg' }[product];
+if (DESKTOP_ICON) for (const n of [16, 24, 32, 48, 64, 128, 256, 512, 1024]) JOBS.push([DESKTOP_ICON, `desktop-icon-${n}.png`, n, n]);
 for (const mode of ['dark', 'light']) {
 	// The one-colour versions, where a product has them
 	for (const kind of ['', '-mono']) {
