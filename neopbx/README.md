@@ -53,6 +53,9 @@ In `svg/`, with PNG versions in `png/`:
   `mark-mono-on-light.svg`: the one-colour versions, in the same sizes.
 - `app-icon.svg`, `favicon.svg`: the mark on the dark tile. PNGs from 16 to 1024 px, and
   `favicon.ico`, `app-icon.ico` and `app-icon.icns`.
+- `desktop-icon-*.png`, `desktop-icon.ico`, `desktop-icon.icns`: the desktop app's icon, the mark
+  alone from `mark-on-dark.svg` on a transparent ground. The receiver is cut out, so it takes the
+  colour of the taskbar or Dock behind it. PNGs from 16 to 1024 px; the .ico holds 16 to 256 px.
 - `app-icon-round.svg`: the mark at 0.86 on a dark disc, the phone app's icon on Android. PNGs at
   48, 72, 96, 144, 192 and 512 px.
 - `app-icon-square.svg`: the same on a dark tile without rounded corners, for iOS, which rounds
